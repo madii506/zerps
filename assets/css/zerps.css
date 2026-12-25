@@ -707,3 +707,6 @@ label.btn{cursor:pointer}
 #faq{padding-bottom:150px}
 @media (max-width:1359px){.sroute{display:none}}
 @media (prefers-reduced-motion:reduce){.sroute,.btn.hot::before{display:none}.sign .no::before,.hero .btn.hot{animation:none}}
+/* story captions hand over cleanly: the old one leaves before the new one arrives */
+.sx{transition:opacity .2s,transform .3s var(--ease)}
+.sx.on{transition:opacity .45s .22s,transform .75s var(--ease) .22s}
