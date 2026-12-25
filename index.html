@@ -16,7 +16,7 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/zerps.css?v=1">
+<link rel="stylesheet" href="/assets/css/zerps.css?v=2">
 </head>
 <body>
 <canvas id="bgfx" aria-hidden="true"></canvas>
@@ -42,8 +42,6 @@
 <section class="hero" id="top" data-st="Start">
   <canvas id="map" aria-label="Live map of privacy coin markets"></canvas>
   <div class="hero-in">
-    <div class="hmark" aria-hidden="true"><i></i><i></i><svg viewBox="274 240 520 520"><path d="M300 300 L700 300 L700 372 L432 628 L700 628 L768 664 L700 700 L300 700 L300 628 L568 372 L300 372 Z"/></svg></div>
-    <p class="kick rv"><i></i>ZEC · XMR · every Hyperliquid perp</p>
     <h1 class="split">The all-in-one platform for privacy coins</h1>
     <p class="lede rv" style="--d:120ms">Trade perps and spot from shielded ZEC. Every trade runs from a fresh account made in your browser and funded through Zcash's shielded pool, so nothing on any chain ties it to your wallet.</p>
     <div class="ctas rv" style="--d:200ms"><a class="btn big hot" href="#trade"><span class="dot"></span>Open the terminal</a><a class="btn big ghost" href="#glass">See the problem</a></div>
@@ -431,19 +429,10 @@
     <details class="rv"><summary>What if a route fails?</summary><p>NEAR Intents refunds a swap it cannot fill after the quote's deadline, to the refund address in the quote: your Zcash address when you shield in, your account when you shield out.</p></details>
     <details class="rv"><summary>Can ZEC come back to a shielded address?</summary><p>Yes. NEAR Intents quotes accept unified (u1) addresses, so refunds and shield-outs can land straight in your Orchard balance. Paste yours into the Address X-ray first to see exactly which receivers it holds.</p></details>
     <details class="rv"><summary>What are the minimums?</summary><p>Hyperliquid's smallest order is $10 of position, so $3.34 of margin at 3x. Each NEAR Intents quote tells you if an amount is too small for its route. A Solana wallet has to keep at least 0.0009 SOL or be emptied completely, which is why Max sends everything except the network fee.</p></details>
-    <details class="rv"><summary>Why does shielding in take minutes?</summary><p>A route out of Zcash waits for your deposit to confirm on Zcash before a solver fills it, so it takes minutes rather than seconds. Every quote shows its own time estimate, and this page keeps checking the route, even if you close it and come back.</p></details>
-    <details class="rv"><summary>What can the site's server see?</summary><p>The requests you send through it, the transactions you broadcast and your IP address. It stores none of them. The hosting provider keeps standard request logs.</p></details>
-    <details class="rv"><summary>Is ZERPS affiliated with Hyperliquid, Zcash, Monero or NEAR?</summary><p>No. ZERPS is independent and is not affiliated with Hyperliquid, Zcash, Monero, NEAR, Jupiter, KyberSwap or any coin shown here. Nothing here is financial advice, and leverage can lose more than you expect.</p></details>
   </div>
-</section>
-
-<section class="end" id="end">
-  <canvas id="map2" aria-hidden="true"></canvas>
-  <h2 class="split">Shield in. Trade. <em>Shield out.</em></h2>
-  <div class="ctas rv"><a class="btn big hot" href="#fund"><span class="dot"></span>Make a fresh account</a><a class="btn big ghost" href="#trade">Open the terminal</a></div>
 </section>
 </main>
 <script src="/assets/js/vendor/nacl-fast.min.js"></script>
-<script type="module" src="/assets/js/app.js?v=1"></script>
+<script type="module" src="/assets/js/app.js?v=2"></script>
 </body>
 </html>
