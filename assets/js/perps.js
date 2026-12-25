@@ -42,7 +42,8 @@ class Chart {
     c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); this.hx = e.clientX - r.left; this.hy = e.clientY - r.top; this.draw(); });
     c.addEventListener('pointerleave', () => { this.hx = this.hy = null; this.draw(); });
   }
-  set(d, note = '') { this.data = d; this.note = note; this.draw(); }
+  // a new series sweeps in from the left; the 30-second refresh of the same series just redraws
+  set(d, note = '') { const sweep = !this.data.length && d.length > 0; this.data = d; this.note = note; if (!sweep) { this.t0 = 0; this.draw(); return; } const t0 = this.t0 = performance.now(); const step = () => { this.draw(); if (this.t0 === t0 && performance.now() - t0 < 760) requestAnimationFrame(step); }; step(); }
   live(p) { const d = this.data, k = d[d.length - 1]; if (!k || !p) return; k.c = p; k.h = Math.max(k.h, p); k.l = Math.min(k.l, p); this.draw(); }
   draw() {
     const c = this.c, r = c.getBoundingClientRect(); if (!r.width) return;
@@ -61,7 +62,8 @@ class Chart {
     g.textAlign = 'center'; g.fillStyle = '#5b554d';
     for (let i = n - 1; i >= 0; i -= step) { const t = d[i].t; g.fillText(span > 3 * 86400e3 ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : clock(t), x(i), Hh - padB / 2); }
     const bw = Math.max(1, Math.min(14, cw * .64));
-    for (let i = 0; i < n; i++) {
+    const shown = (!this.t0 || matchMedia('(prefers-reduced-motion: reduce)').matches) ? n : Math.ceil(n * Math.min(1, (performance.now() - this.t0) / 700));
+    for (let i = 0; i < shown; i++) {
       const k = d[i], up = k.c >= k.o, col = up ? '#38d39a' : '#ff5a4c', xx = x(i);
       g.globalAlpha = .28; g.fillStyle = col; const vh = vmax ? k.v / vmax * volH : 0; g.fillRect(xx - bw / 2, Hh - padB - vh, bw, vh); g.globalAlpha = 1;
       g.strokeStyle = col; g.beginPath(); g.moveTo(Math.round(xx) + .5, y(k.h)); g.lineTo(Math.round(xx) + .5, y(k.l)); g.stroke();

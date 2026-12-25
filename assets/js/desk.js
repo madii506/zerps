@@ -5,15 +5,21 @@ import { tkIcon } from './spot.js';
 import { countTo } from './motion.js';
 
 function spark(c, data, up) {
+  if (!c) return;
+  if (!c._drawn && !matchMedia('(prefers-reduced-motion: reduce)').matches) { c._drawn = true; const t0 = c._anim = performance.now(); const step = () => { if (c._anim !== t0) return; const k = Math.min(1, (performance.now() - t0) / 900); sparkAt(c, data, up, k); if (k < 1) requestAnimationFrame(step); }; step(); return; }
+  c._anim = 0; sparkAt(c, data, up, 1);
+}
+function sparkAt(c, data, up, kk) {
   if (!c || !data || data.length < 2) return;
   const r = c.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); if (!r.width) return;
   c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
   const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const lo = Math.min(...data), hi = Math.max(...data), W = r.width, H = r.height, y = v => H - 3 - (v - lo) / ((hi - lo) || 1) * (H - 6);
   const col = up ? '#38d39a' : '#ff5a4c';
-  g.beginPath(); data.forEach((v, i) => { const x = i / (data.length - 1) * W; i ? g.lineTo(x, y(v)) : g.moveTo(x, y(v)); });
+  const cut = Math.max(2, Math.ceil(data.length * kk)), part = data.slice(0, cut);
+  g.beginPath(); part.forEach((v, i) => { const x = i / (data.length - 1) * W; i ? g.lineTo(x, y(v)) : g.moveTo(x, y(v)); });
   g.strokeStyle = col; g.lineWidth = 1.6; g.lineJoin = 'round'; g.stroke();
-  g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.globalAlpha = .1; g.fillStyle = col; g.fill(); g.globalAlpha = 1;
+  g.lineTo((cut - 1) / (data.length - 1) * W, H); g.lineTo(0, H); g.closePath(); g.globalAlpha = .1; g.fillStyle = col; g.fill(); g.globalAlpha = 1;
 }
 let coins = [], net = null;
 function coinCard(p, c, n, perpName, unit) {

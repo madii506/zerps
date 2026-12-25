@@ -11,6 +11,7 @@ import * as receipts from './receipts.js';
 import { initStory } from './story.js';
 import * as xray from './xray.js';
 import * as funding from './funding.js';
+import { decodeIn } from './motion.js';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const safe = (n, f) => { try { f(); } catch (e) { console.error(n, e); } };
@@ -33,10 +34,17 @@ function reveals() {
   $$('.split').forEach(split);
   const els = $$('.rv, .split, .sign');
   if (still || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('vis')); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .06 });
+  // siblings that reveal together pop in one after another
+  for (const par of new Set($$('.rv').map(e => e.parentElement))) {
+    const kids = [...par.children].filter(e => e.classList.contains('rv') && !(e.getAttribute('style') || '').includes('--d'));
+    if (kids.length > 1) kids.forEach((e, i) => e.style.setProperty('--d', Math.min(i * 70, 490) + 'ms'));
+  }
+  // section labels decode as they arrive
+  const show = e => { if (e.classList.contains('vis')) return; e.classList.add('vis'); if (e.classList.contains('sign')) { const n = e.querySelector('.nm'); if (n) decodeIn(n, n.dataset.t || (n.dataset.t = n.textContent), 650); } };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .06 });
   els.forEach(e => io.observe(e));
   // after a jump to an anchor, everything above the screen is shown too
-  const sweep = () => { const h = innerHeight; for (const e of els) if (!e.classList.contains('vis') && e.getBoundingClientRect().top < h * .95) e.classList.add('vis'); };
+  const sweep = () => { const h = innerHeight; for (const e of els) if (!e.classList.contains('vis') && e.getBoundingClientRect().top < h * .95) show(e); };
   addEventListener('hashchange', () => setTimeout(sweep, 60)); setTimeout(sweep, 400);
   let t; addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sweep, 120); }, { passive: true });
 }
@@ -57,7 +65,7 @@ function line() {
     let cur = -1; fr.forEach((x, i) => { if (f + 1e-4 >= x) cur = i; });
     stops.forEach((b, i) => { b.classList.toggle('lit', i <= cur); b.classList.toggle('cur', i === cur); });
     const id = cur >= 0 ? secs[cur].id : ''; links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
-    hero(); flow(); hzTick();
+    hero(); flow(); hzTick(); routeTick();
   };
   measure(); tick();
   addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
@@ -112,7 +120,7 @@ function embers() {
 }
 
 // ---------- Hyperliquid prices for everything that shows them
-let map, map2;
+let map;
 function quotesFor() { const q = {}; for (const [k, m] of perps.by) { const c = ch24(m); q[k] = { px: px(m.mark), ch: c == null ? '' : pct(c, 1), up: c == null ? null : c >= 0 }; } return q; }
 let taped = false;
 function tape() {
@@ -167,11 +175,29 @@ function freshRows() {
     new MutationObserver((_, mo) => { if (done || !el.querySelector('button, .pc-row, .trow')) return; done = true; mo.disconnect(); el.classList.add('fresh'); setTimeout(() => el.classList.remove('fresh'), 1400); }).observe(el, { childList: true });
   }
 }
+// a route line draws itself down the side of each section as you scroll through it
+const sroutes = [];
+function sectionRoutes() {
+  if (still) return;
+  const NS = 'http://www.w3.org/2000/svg', D = ['M50 0 C92 110 8 230 50 340 S92 560 50 680 S8 880 50 1000', 'M50 0 C8 140 92 250 50 380 S8 600 50 720 S92 900 50 1000'];
+  $$('main section.st').forEach((sec, i) => {
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'sroute'); svg.setAttribute('viewBox', '0 0 100 1000'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = `<path d="${D[i % 2]}" class="b"/><path d="${D[i % 2]}" class="f" pathLength="1"/>`;
+    sec.appendChild(svg); sroutes.push({ sec, f: svg.querySelector('.f') });
+  });
+}
+function routeTick() { const h = innerHeight; for (const r of sroutes) { const b = r.sec.getBoundingClientRect(); if (b.bottom < -50 || b.top > h + 50) continue; const k = Math.min(1, Math.max(0, (h * .85 - b.top) / b.height)); r.f.style.strokeDashoffset = (1 - k).toFixed(4); } }
+// the hero map leans gently with the cursor
+function heroLean() {
+  if (still || matchMedia('(hover: none)').matches) return;
+  const hero = $('.hero'), cv = $('#map'); if (!hero || !cv) return; let raf = 0, tx = 0, ty = 0;
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width - .5) * -18; ty = ((e.clientY - r.top) / r.height - .5) * -12; if (!raf) raf = requestAnimationFrame(() => { raf = 0; cv.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(1.03)`; }); });
+  hero.addEventListener('pointerleave', () => { cv.style.transform = ''; });
+}
 function boot() {
-  safe('hz', hzSetup); safe('reveals', reveals); safe('line', line); safe('ca', ca); safe('story', initStory); safe('embers', embers); safe('light', cardLight); safe('rows', freshRows);
+  safe('hz', hzSetup); safe('reveals', reveals); safe('line', line); safe('ca', ca); safe('story', initStory); safe('embers', embers); safe('light', cardLight); safe('rows', freshRows); safe('routes', sectionRoutes); safe('lean', heroLean);
   safe('map', () => {
     map = new RouteMap($('#map'), { pick: (w, h) => (w < 760 && w / h < .9 ? 'tall' : 'hero'), onStop: t => { if (perps.by.has(t)) P.select(t, true); } });
-    map2 = new RouteMap($('#map2'), { pick: () => 'banner', labels: false });
   });
   $('#tape').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) P.select(b.dataset.m, true); });
   on('perps', () => { safe('tape', tape); safe('mapq', () => map && map.setQuotes(quotesFor())); safe('perps', P.onData); });
