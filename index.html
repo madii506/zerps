@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZERPS</title>
+<meta name="description" content="The all-in-one platform for privacy coins. Perps on ZEC, XMR and every Hyperliquid market, spot on Solana, Base, BNB Chain and Ethereum, funded from shielded ZEC.">
+<meta property="og:title" content="ZERPS">
+<meta property="og:description" content="The all-in-one platform for privacy coins.">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/og.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/zerps.css?v=1">
+</head>
+<body>
+<canvas id="bgfx" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<header class="top" id="topbar">
+  <span class="top-l" aria-hidden="true"></span>
+  <nav class="nav" id="nav">
+    <a href="#fund">Shield in</a><a href="#trade">Perps</a><a href="#funding">Funding</a><a href="#spot">Spot</a><a href="#out">Shield out</a><a href="#xray">X-ray</a><a href="#desk">Desk</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="right">
+    <a class="ca-pill" id="caPill" hidden href="#token"><span>$ZERPS</span><code></code></a>
+    <a class="btn sm hot" href="#trade">Open terminal</a>
+    <button class="menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><i></i></button>
+  </div>
+</header>
+
+<!-- the line every section sits on -->
+<aside class="rail" id="rail" aria-hidden="true"><i class="rail-fill" id="railFill"></i><i class="rail-pk" id="railPk"></i></aside>
+
+<main>
+<!-- 00 HERO -->
+<section class="hero" id="top" data-st="Start">
+  <canvas id="map" aria-label="Live map of privacy coin markets"></canvas>
+  <div class="hero-in">
+    <div class="hmark" aria-hidden="true"><i></i><i></i><svg viewBox="274 240 520 520"><path d="M300 300 L700 300 L700 372 L432 628 L700 628 L768 664 L700 700 L300 700 L300 628 L568 372 L300 372 Z"/></svg></div>
+    <p class="kick rv"><i></i>ZEC · XMR · every Hyperliquid perp</p>
+    <h1 class="split">The all-in-one platform for privacy coins</h1>
+    <p class="lede rv" style="--d:120ms">Trade perps and spot from shielded ZEC. Every trade runs from a fresh account made in your browser and funded through Zcash's shielded pool, so nothing on any chain ties it to your wallet.</p>
+    <div class="ctas rv" style="--d:200ms"><a class="btn big hot" href="#trade"><span class="dot"></span>Open the terminal</a><a class="btn big ghost" href="#glass">See the problem</a></div>
+    <button class="hca rv" type="button" id="heroCA" hidden><span>$ZERPS</span><code></code><b>Copy</b></button>
+  </div>
+</section>
+
+<div class="tape" aria-hidden="true"><div class="tape-in" id="tape"><span>Reading Hyperliquid…</span></div></div>
+
+<!-- 01 GLASS HOUSE -->
+<section class="st" id="glass" data-st="The problem">
+  <header class="sign rv"><span class="no">01</span><span class="nm">The glass house</span><i></i><span class="state mono" id="glassState">Public by design</span></header>
+  <h2 class="split">Every perp on Hyperliquid is <em>public.</em></h2>
+  <div class="cols">
+    <div class="copy rv">
+      <p>Hyperliquid runs its whole order book on its own chain. That is why it is fast and fair, and it is also why every account is an open book. Anyone can read any address's positions, entry prices, leverage, liquidation prices and profit, live, with one free request.</p>
+      <p>Dashboards rank the biggest accounts and follow them. Copy traders mirror their entries. When a large position sits close to its liquidation price, the whole market can see it, and some traders push price toward it on purpose.</p>
+      <p>A second wallet does not fix it if you fund it from your first. The deposit is a public link, and from then on both accounts are yours in public, for good.</p>
+      <ul class="ticks"><li>Positions, size and entry price: public</li><li>Liquidation price: public</li><li>Every fill and every funding payment: public</li><li>Where the money came from: public, unless you break the link</li></ul>
+    </div>
+    <div class="card tool rv" style="--d:120ms">
+      <div class="th"><b>Look inside any account</b><span class="mono dim">Hyperliquid · live</span></div>
+      <p class="small dim">Every trade on Hyperliquid names both sides. Click one to open that trader's account, or paste any address. This is the same free request every tracker makes.</p>
+      <div class="tabs" id="glassCoins"><button class="chip on" type="button" data-c="ZEC">ZEC trades</button><button class="chip" type="button" data-c="XMR">XMR trades</button><button class="chip" type="button" data-c="BTC">BTC trades</button></div>
+      <div class="trades" id="glassTrades"><div class="empty">Reading Hyperliquid…</div></div>
+      <form class="row" id="glassForm"><input class="in" id="glassIn" placeholder="0x… any Hyperliquid address" autocomplete="off" spellcheck="false"><button class="btn hot" type="submit">Look</button></form>
+      <div class="mine" id="glassMine"></div>
+      <div class="out" id="glassOut"></div>
+      <p class="msg" id="glassMsg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- THE BREAK: a pinned scroll scene -->
+<section class="story" id="story" data-st="The break" aria-label="How the link breaks">
+  <div class="story-pin">
+    <canvas id="storyCv" aria-hidden="true"></canvas>
+    <div class="story-copy">
+      <p class="story-k">How the link breaks</p>
+      <div class="story-steps">
+        <p class="sx on"><b>Your main wallet is public.</b> Every address it has ever paid is tied to it, in public, for good.</p>
+        <p class="sx"><b>Inside Zcash's shielded pool, the trail goes dark.</b> Sender, receiver and amount are encrypted. Nobody can follow the money out.</p>
+        <p class="sx"><b>A stranger pays your fresh account.</b> A NEAR Intents solver sends it USDC from its own funds. Nothing on any chain points back to you.</p>
+      </div>
+      <div class="story-bar"><i id="storyBar"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 SHIELD IN -->
+<section class="st" id="fund" data-st="Shield in">
+  <header class="sign rv"><span class="no">02</span><span class="nm">Shield in</span><i></i><span class="state mono" id="fundState">NEAR Intents · live quotes</span></header>
+  <h2 class="split">A fresh account, funded <em>from the shielded pool.</em></h2>
+  <p class="sub rv">ZERPS makes a brand-new account in your browser for every job: a Hyperliquid account for perps, wallets on Solana, Base, BNB Chain and Ethereum for spot. You fund it by sending ZEC from your own Zcash wallet to a one-time NEAR Intents deposit address. A solver delivers USDC to your Hyperliquid account, or gas to your spot wallet, from its own funds. Nothing on any chain connects the new account to you.</p>
+  <div class="grid2">
+    <div class="card tool rv" id="vault">
+      <div class="th"><b>Your accounts</b><span class="mono dim" id="vaultCount">In this browser</span></div>
+      <div class="tabs" id="vaultTabs"><button class="chip on" type="button" data-v="hl">Hyperliquid</button><button class="chip" type="button" data-v="solana">Solana</button><button class="chip" type="button" data-v="base">Base</button><button class="chip" type="button" data-v="bsc">BNB</button><button class="chip" type="button" data-v="ethereum">Ethereum</button></div>
+      <div class="row"><button class="btn hot" type="button" id="accNew"><span class="dot"></span>New account</button><label class="btn ghost" for="accFile">Import a key file</label><input type="file" id="accFile" accept="application/json,.json" hidden></div>
+      <div class="acc-list" id="accList"></div>
+      <div class="row"><button class="btn sm ghost" type="button" id="accCheck">Check my accounts for links</button></div>
+      <div class="out" id="accCheckOut"></div>
+      <p class="msg" id="accMsg"></p>
+      <label class="lab" for="zecAddr">Your Zcash address, for refunds and for shielding out</label>
+      <input class="in" id="zecAddr" placeholder="u1… or t1… from your Zcash wallet" autocomplete="off" spellcheck="false">
+      <p class="small zinfo" id="zecInfo"></p>
+      <p class="small dim" id="zecNote">Kept in this browser only. Refunds come back here and shield-outs land here. NEAR Intents takes unified (u1) addresses, so ZEC can come straight back into your shielded balance. ZERPS checks the address the way a wallet does before it uses it.</p>
+    </div>
+    <div class="card tool rv" style="--d:120ms" id="toolFund">
+      <div class="th"><b>Shield in</b><span class="mono dim">ZEC → your fresh account</span></div>
+      <label class="lab" for="fundTo">Send to</label>
+      <select class="in" id="fundTo"></select>
+      <label class="lab" for="fundAmt">ZEC to send</label>
+      <input class="in" id="fundAmt" inputmode="decimal" placeholder="ZEC amount" autocomplete="off">
+      <div class="row"><button class="btn ghost" type="button" id="fundQuote">Live quote</button><button class="btn hot" type="button" id="fundGo" disabled>Get my deposit address</button></div>
+      <div class="out" id="fundOut"></div>
+      <ol class="steps-l" id="fundSteps"></ol>
+      <p class="msg" id="fundMsg"></p>
+      <div class="jobs" id="jobList"></div>
+    </div>
+  </div>
+  <div class="flowline rv" id="flowline">
+    <div class="fnode"><i></i><div><b>Your Zcash wallet</b><span>Shielded ZEC: sender, receiver and amount encrypted</span></div></div>
+    <div class="fwire"><em></em></div>
+    <div class="fnode"><i></i><div><b>One-time deposit address</b><span>Made by NEAR Intents for this one quote</span></div></div>
+    <div class="fwire"><em></em></div>
+    <div class="fnode"><i></i><div><b>A solver</b><span>Fills the swap from its own funds</span></div></div>
+    <div class="fwire"><em></em></div>
+    <div class="fnode hot"><i></i><div><b>Your fresh account</b><span>USDC on Hyperliquid, or gas on a spot chain</span></div></div>
+  </div>
+</section>
+
+<!-- 03 PERPS -->
+<section class="st wide" id="trade" data-st="Perps">
+  <header class="sign rv"><span class="no">03</span><span class="nm">Perps</span><i></i><span class="state mono" id="perpState">Reading Hyperliquid…</span></header>
+  <h2 class="split">Long or short ZEC, XMR <em>and everything else.</em></h2>
+  <p class="sub rv">Every market below is live from Hyperliquid. Orders are built and signed in your browser by your fresh account's key, exactly the way Hyperliquid's own SDK signs them, then sent through the site's relay. ZERPS never holds a key or a dollar.</p>
+  <div class="term rv" id="term">
+    <div class="mk card">
+      <div class="th"><b>Markets</b><input class="in sm" id="mkSearch" placeholder="Search" autocomplete="off"></div>
+      <div class="mk-tabs" id="mkTabs"><button class="chip on" type="button" data-g="privacy">Privacy</button><button class="chip" type="button" data-g="top">Top</button><button class="chip" type="button" data-g="all">All</button></div>
+      <div class="mk-list" id="mkList"><div class="empty">Reading Hyperliquid…</div></div>
+    </div>
+    <div class="ch card">
+      <div class="ch-head" id="chHead"><b id="chName">—</b><span class="ch-px" id="chPx">—</span><span class="ch-cg" id="chCg"></span><div class="ch-stats" id="chStats"></div></div>
+      <div class="tf" id="tfTabs"><button class="chip" type="button" data-tf="15m">15m</button><button class="chip on" type="button" data-tf="1h">1h</button><button class="chip" type="button" data-tf="4h">4h</button><button class="chip" type="button" data-tf="1d">1d</button></div>
+      <canvas id="chart" aria-label="Price chart"></canvas>
+      <p class="small dim mono" id="chartNote"></p>
+      <div class="ltr"><div class="ltr-h"><span>Latest trades</span><span id="ltrN"></span></div><div class="ltr-list" id="ltrList"></div></div>
+    </div>
+    <div class="ot card">
+      <div class="side" id="sideTabs"><button class="sd on long" type="button" data-s="long">Long</button><button class="sd short" type="button" data-s="short">Short</button></div>
+      <div class="tabs otype" id="otType"><button class="chip on" type="button" data-t="market">Market</button><button class="chip" type="button" data-t="limit">Limit</button></div>
+      <label class="lab" for="otAcc">Account</label>
+      <select class="in" id="otAcc"></select>
+      <div id="otLimitRow" hidden><label class="lab" for="otPx">Limit price <button class="lk" type="button" id="otMid">Use mid</button></label><input class="in" id="otPx" inputmode="decimal" placeholder="Price" autocomplete="off"></div>
+      <label class="lab" for="otSize">Size (USDC, before leverage) <button class="lk" type="button" id="otMax">Max</button></label>
+      <input class="in" id="otSize" inputmode="decimal" placeholder="USDC" autocomplete="off">
+      <label class="lab" for="otLev">Leverage <b id="otLevV">3x</b></label>
+      <input type="range" id="otLev" min="1" max="10" step="1" value="3">
+      <details class="tpsl" id="otTpsl"><summary>Take profit and stop loss</summary><div class="grid2 tight"><div><label class="lab" for="otTp">Take profit</label><input class="in" id="otTp" inputmode="decimal" placeholder="Price" autocomplete="off"></div><div><label class="lab" for="otSl">Stop loss</label><input class="in" id="otSl" inputmode="decimal" placeholder="Price" autocomplete="off"></div></div></details>
+      <dl class="kv" id="otKv"><dt>Position</dt><dd id="otPos">—</dd><dt id="otLimL">Price limit</dt><dd id="otLim">—</dd><dt>Margin used</dt><dd id="otMargin">—</dd><dt>Liquidation, about</dt><dd id="otLiq">—</dd><dt>Funding, per day</dt><dd id="otFund">—</dd></dl>
+      <p class="msg err" id="otCap" hidden></p>
+      <button class="btn hot full" type="button" id="otGo">Place market order</button>
+      <p class="msg" id="otMsg"></p>
+      <p class="small dim" id="otNote">Market orders are immediate-or-cancel limits 2% past the mid price, the same way Hyperliquid's SDK sends them.</p>
+      <div class="ob"><div class="ob-h"><span>Order book</span><span id="obSpread"></span></div><div id="obBox"><div class="empty">Reading Hyperliquid…</div></div></div>
+    </div>
+  </div>
+  <div class="grid2 acc-panels">
+    <div class="card tool rv">
+      <div class="th"><b>Account</b><button class="btn sm ghost" type="button" id="accRefresh">Refresh</button></div>
+      <div class="bal" id="balBox"><div><span>Perps equity</span><b id="balEq">—</b></div><div><span>Withdrawable</span><b id="balWd">—</b></div><div><span>Spot USDC</span><b id="balSpot">—</b></div></div>
+      <div class="row"><button class="btn ghost" type="button" id="toPerp">Move spot USDC to perps</button><button class="btn ghost" type="button" id="toSpot">Move perps USDC to spot</button></div>
+      <p class="msg" id="balMsg"></p>
+    </div>
+    <div class="card tool rv" style="--d:100ms">
+      <div class="th"><b>Positions and orders</b><span class="mono dim" id="posCount">—</span></div>
+      <div class="pos-list" id="posList"><div class="empty">Make a Hyperliquid account in Shield in to trade here.</div></div>
+      <div class="pos-list" id="ordList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 FUNDING -->
+<section class="st wide" id="funding" data-st="Funding">
+  <header class="sign rv"><span class="no">04</span><span class="nm">Funding</span><i></i><span class="state mono" id="fundingState">Reading Hyperliquid…</span></header>
+  <h2 class="split">Three venues, one coin, <em>three prices for leverage.</em></h2>
+  <p class="sub rv">Funding is what longs pay shorts, or shorts pay longs, to keep a perp next to its spot price. Hyperliquid settles it every hour; Binance and Bybit every eight. Here is each venue's next payment, as a yearly rate so they line up. When venues disagree, the gap is a trade: long where funding is cheap, short where it is rich.</p>
+  <div class="fgrid">
+    <div class="card rv">
+      <div class="fb-head mono"><span>Coin</span><span><i class="lg">Hyperliquid</i><i class="sh">HL</i></span><span>Binance</span><span>Bybit</span><span>Widest gap</span></div>
+      <div id="fbList"><div class="empty">Reading Hyperliquid…</div></div>
+      <p class="small dim fb-foot" id="fbNext"></p>
+    </div>
+    <div class="card rv" style="--d:120ms">
+      <div class="th"><b id="fhName">ZEC funding, 7 days</b><span class="mono dim" id="fhAvg"></span></div>
+      <div class="tabs" id="fhTabs"><button class="chip on" type="button" data-c="ZEC">ZEC</button><button class="chip" type="button" data-c="XMR">XMR</button><button class="chip" type="button" data-c="DASH">DASH</button><button class="chip" type="button" data-c="ZEN">ZEN</button><button class="chip" type="button" data-c="BTC">BTC</button></div>
+      <canvas id="fhChart" aria-label="Funding history"></canvas>
+      <p class="small dim">Every bar is one hour of Hyperliquid funding, shown as a yearly rate. Green: longs paid shorts. Red: shorts paid longs.</p>
+      <div class="fcalc">
+        <div class="th"><b>What holding costs</b><span class="mono dim">at the rates above</span></div>
+        <div class="side" id="fcSide"><button class="sd on long" type="button" data-s="long">Long</button><button class="sd short" type="button" data-s="short">Short</button></div>
+        <div class="grid2 tight"><div><label class="lab" for="fcSize">Position, USD</label><input class="in" id="fcSize" inputmode="decimal" placeholder="USD" autocomplete="off"></div><div><label class="lab" for="fcDays">Days held</label><input class="in" id="fcDays" inputmode="decimal" placeholder="Days" autocomplete="off"></div></div>
+        <div id="fcOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SPOT -->
+<section class="st wide" id="spot" data-st="Spot">
+  <header class="sign rv"><span class="no">05</span><span class="nm">Spot</span><i></i><span class="state mono" id="spotState">Reading DexScreener…</span></header>
+  <h2 class="split">Privacy coins on four chains, <em>bought from a wallet with no past.</em></h2>
+  <p class="sub rv">Wrapped ZEC and XMR, and every coin trading on the privacy story, on Solana, Base, BNB Chain and Ethereum. Found on DexScreener, checked against Jupiter's verification on Solana, bought from a fresh wallet: Jupiter on Solana, KyberSwap on the other three. Before every buy on an EVM chain, ZERPS asks what selling straight back would return, and stops if it is under half.</p>
+  <div class="spot rv">
+    <div class="card">
+      <div class="th"><div class="tabs" id="spotTabs"><button class="chip on" type="button" data-c="all">All</button><button class="chip" type="button" data-c="solana">Solana</button><button class="chip" type="button" data-c="base">Base</button><button class="chip" type="button" data-c="bsc">BNB</button><button class="chip" type="button" data-c="ethereum">Ethereum</button></div><label class="tog"><input type="checkbox" id="spotUnv"> Show unverified</label></div>
+      <div class="sp-head mono"><span>Coin</span><span>Price</span><span>24h</span><span>Volume</span><span>Liquidity</span><span>Trust</span></div>
+      <div class="sp-list" id="spList"><div class="empty">Reading DexScreener…</div></div>
+    </div>
+    <div class="card tool" id="toolSpot">
+      <div class="th"><b id="spName">Pick a coin</b><span class="mono dim" id="spChain"></span></div>
+      <div class="row" id="spLinks"></div>
+      <div class="chk" id="spCheck"></div>
+      <div class="side" id="spSide"><button class="sd on long" type="button" data-s="buy">Buy</button><button class="sd short" type="button" data-s="sell">Sell</button></div>
+      <label class="lab" for="spAcc">Wallet</label>
+      <select class="in" id="spAcc"></select>
+      <label class="lab" for="spAmt" id="spAmtL">Spend</label>
+      <input class="in" id="spAmt" inputmode="decimal" placeholder="Amount" autocomplete="off">
+      <div class="pct" id="spPct" hidden><button class="chip" type="button" data-p="25">25%</button><button class="chip" type="button" data-p="50">50%</button><button class="chip" type="button" data-p="100">All</button></div>
+      <p class="small dim" id="spBal"></p>
+      <div class="row"><button class="btn ghost" type="button" id="spQuote">Live quote</button><button class="btn hot" type="button" id="spGo" disabled>Sign and send</button></div>
+      <div class="out" id="spOut"></div>
+      <p class="msg" id="spMsg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 SHIELD OUT -->
+<section class="st" id="out" data-st="Shield out">
+  <header class="sign rv"><span class="no">06</span><span class="nm">Shield out</span><i></i><span class="state mono">The same road, backwards</span></header>
+  <h2 class="split">Done trading? <em>Back into ZEC.</em></h2>
+  <p class="sub rv">USDC leaves your Hyperliquid account to a one-time deposit address, or a spot wallet sends what is left of its gas, and native ZEC arrives at your own Zcash address. Once it sits in your shielded balance, sender, receiver and amount are encrypted, and the trail ends there. The fresh account is never needed again.</p>
+  <div class="grid2">
+    <div class="card tool rv" id="toolOut">
+      <div class="th"><b>Shield out</b><span class="mono dim">account → your ZEC</span></div>
+      <label class="lab" for="outFrom">From</label>
+      <select class="in" id="outFrom"></select>
+      <label class="lab" for="outAmt" id="outAmtL">Amount</label>
+      <div class="row tight"><input class="in" id="outAmt" inputmode="decimal" placeholder="Amount" autocomplete="off"><button class="btn sm ghost" type="button" id="outMax">Max</button></div>
+      <div class="row"><button class="btn ghost" type="button" id="outQuote">Live quote</button><button class="btn hot" type="button" id="outGo" disabled>Sign and shield out</button></div>
+      <div class="out" id="outOut"></div>
+      <ol class="steps-l" id="outSteps"></ol>
+      <p class="msg" id="outMsg"></p>
+    </div>
+    <div class="card rv" style="--d:120ms">
+      <div class="th"><b>What each side sees</b><span class="mono dim">the honest version</span></div>
+      <dl class="kv wide">
+        <dt>Hyperliquid</dt><dd>A new account that received USDC from NEAR Intents, traded, and sent USDC back to NEAR Intents. Nothing about you.</dd>
+        <dt>NEAR Intents</dt><dd>Both ends of each swap: a Zcash deposit and a Hyperliquid account. It cannot see your shielded balance.</dd>
+        <dt>Zcash</dt><dd>A shielded payment: sender, receiver and amount encrypted. A transparent (t1) address is public, so shield it.</dd>
+        <dt>This site</dt><dd>The requests you send through it and your IP address. It keeps no record of them and never sees a key; the host keeps standard request logs.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 07 RECEIPTS -->
+<section class="st" id="receipts" data-st="Receipts">
+  <header class="sign rv"><span class="no">07</span><span class="nm">Receipts</span><i></i><span class="state mono">No wallet on the card</span></header>
+  <h2 class="split">Post the win. <em>Not the wallet.</em></h2>
+  <p class="sub rv">ZERPS reads your fresh account's closed trades from Hyperliquid and draws a card: the coin, the side, entry, exit and the move. No address, no balance, no size. Download it and post it anywhere.</p>
+  <div class="grid2">
+    <div class="card tool rv">
+      <div class="th"><b>Closed trades</b><button class="btn sm ghost" type="button" id="fillsLoad">Load</button></div>
+      <div class="fills" id="fillsList"><div class="empty">Your closed trades appear here after your first close.</div></div>
+    </div>
+    <div class="card rv" style="--d:120ms">
+      <canvas id="pnlCard" width="1200" height="675" aria-label="PnL card"></canvas>
+      <div class="row"><button class="btn hot" type="button" id="cardDl" disabled>Download card</button><button class="btn ghost" type="button" id="cardCopy" disabled>Copy post text</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 X-RAY -->
+<section class="st" id="xray" data-st="X-ray">
+  <header class="sign rv"><span class="no">08</span><span class="nm">Address X-ray</span><i></i><span class="state mono">Decoded in your browser</span></header>
+  <h2 class="split">See what's inside <em>an address.</em></h2>
+  <p class="sub rv">A Zcash unified address bundles up to three receivers behind one string, and a Monero address is two public keys. Paste one: ZERPS takes it apart in this page with the same steps a wallet uses (bech32m, F4Jumble over BLAKE2b, base58, Keccak-256), checks every checksum, and shows each part. The decoder passes all 60 of Zcash's official unified-address test vectors. Nothing leaves your browser.</p>
+  <div class="grid2">
+    <div class="card tool rv">
+      <div class="th"><b>Decode an address</b><span class="mono dim">Zcash · Monero</span></div>
+      <form class="row tight" id="xrForm"><input class="in" id="xrIn" placeholder="u1…, t1…, zs1… or a Monero address" autocomplete="off" spellcheck="false"><button class="btn hot" type="submit">Decode</button></form>
+      <div class="out xr" id="xrOut"></div>
+      <p class="msg" id="xrMsg"></p>
+    </div>
+    <div class="card tool rv" style="--d:120ms">
+      <div class="th"><b>Ask for ZEC privately</b><span class="mono dim">ZIP 321 payment request</span></div>
+      <label class="lab" for="rqAddr">Your Zcash address</label>
+      <input class="in" id="rqAddr" placeholder="u1… from your Zcash wallet" autocomplete="off" spellcheck="false">
+      <div class="grid2 tight"><div><label class="lab" for="rqAmt">Amount, ZEC</label><input class="in" id="rqAmt" inputmode="decimal" placeholder="Optional" autocomplete="off"></div><div><label class="lab" for="rqMemo">Encrypted memo <b id="rqCount">0 / 512 bytes</b></label><input class="in" id="rqMemo" placeholder="Optional" autocomplete="off"></div></div>
+      <div class="row"><button class="btn hot" type="button" id="rqGo">Make the request</button></div>
+      <div class="out" id="rqOut"></div>
+      <p class="msg" id="rqMsg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 DESK -->
+<section class="st wide" id="desk" data-st="Desk">
+  <header class="sign rv"><span class="no">09</span><span class="nm">The desk</span><i></i><span class="state mono" id="deskState">Reading chains…</span></header>
+  <h2 class="split">Zcash and Monero, <em>live.</em></h2>
+  <div class="desk">
+    <article class="card coin rv" id="dZec">
+      <div class="th"><b>Zcash</b><span class="badge zec">ZEC</span></div>
+      <div class="big"><b id="zPx">—</b><small id="zCh"></small></div>
+      <canvas class="spark" id="zSpark" aria-hidden="true"></canvas>
+      <dl class="kv"><dt>Market cap</dt><dd id="zMc">—</dd><dt>Newest block</dt><dd id="zH">—</dd><dt>Mined</dt><dd id="zAgo">—</dd><dt>Block time, 24 h</dt><dd id="zBt">—</dd><dt>Transactions, 24 h</dt><dd id="zTx">—</dd><dt>Hashrate, 24 h</dt><dd id="zHr">—</dd><dt>ZEC perp, 24 h volume</dt><dd id="zPv">—</dd></dl>
+    </article>
+    <article class="card coin rv" style="--d:100ms" id="dXmr">
+      <div class="th"><b>Monero</b><span class="badge xmr">XMR</span></div>
+      <div class="big"><b id="xPx">—</b><small id="xCh"></small></div>
+      <canvas class="spark" id="xSpark" aria-hidden="true"></canvas>
+      <dl class="kv"><dt>Market cap</dt><dd id="xMc">—</dd><dt>Newest block</dt><dd id="xH">—</dd><dt>Mined</dt><dd id="xAgo">—</dd><dt>Mempool</dt><dd id="xMp">—</dd><dt>Hashrate, 24 h</dt><dd id="xHr">—</dd><dt>XMR perp, 24 h volume</dt><dd id="xPv">—</dd></dl>
+    </article>
+    <article class="card rv" style="--d:200ms">
+      <div class="th"><b>This winter</b><span class="mono dim">two upgrades</span></div>
+      <ol class="tl">
+        <li><time>17 Dec 2026</time><b>Zcash NU8</b><span>Live at block 3,685,000. New deposits into the old Sapling pool closed (ZIP 219), post-quantum transparent addresses with Bonsai signatures, and a way to take ZEC out of circulation and return it through mining rewards (ZIP 233).</span></li>
+        <li><time>March 2027, target</time><b>Monero FCMP++</b><span>Full-chain membership proofs replace ring signatures, so a spend hides among every output on the chain instead of 16. Monero's developers are tentatively targeting March 2027.</span></li>
+      </ol>
+    </article>
+  </div>
+  <div class="card rv crown">
+    <div class="th"><b>The privacy crown</b><span class="mono dim">market cap, live</span></div>
+    <div class="race">
+      <div class="lane"><span class="badge zec">ZEC</span><div class="bar"><i id="crZ"></i></div><b id="crZv">—</b></div>
+      <div class="lane"><span class="badge xmr">XMR</span><div class="bar"><i id="crX"></i></div><b id="crXv">—</b></div>
+    </div>
+    <ol class="flips"><li><time>31 Oct 2025</time><span>Zcash's market cap passes Monero's, at about $6.2B.</span></li><li><time>8 Jan 2026</time><span>Monero takes the lead back.</span></li><li><time>Now</time><span id="crNow">—</span></li></ol>
+  </div>
+  <div class="card rv two">
+    <div class="th"><b>Two ways to hide</b><span class="mono dim">how each chain does it</span></div>
+    <div class="cmp">
+      <div class="cmp-h"><span></span><b class="zec-t">Zcash</b><b class="xmr-t">Monero</b></div>
+      <div><span>Privacy</span><p>Optional. Shielded pools hide sender, receiver and amount with zero-knowledge proofs; transparent addresses work like Bitcoin.</p><p>Always on. Every payment hides its sender, receiver and amount by default.</p></div>
+      <div><span>How</span><p>Orchard pool with Halo 2 proofs, which need no trusted setup. Encrypted memos travel with each note.</p><p>Ring signatures over 16 possible spenders, one-time stealth addresses, RingCT amounts with Bulletproofs+.</p></div>
+      <div><span>Blocks</span><p id="cmpZb">—</p><p>A target of one every 2 minutes.</p></div>
+      <div><span>Supply</span><p>Capped at 21 million. In November 2024 the block reward halved to 1.5625 ZEC.</p><p>Tail emission of 0.6 XMR per block, forever, since May 2022.</p></div>
+      <div><span>Next</span><p>NU8 activated on 17 December 2026.</p><p>FCMP++, tentatively targeting March 2027.</p></div>
+    </div>
+  </div>
+  <div class="card rv">
+    <div class="th"><b>Privacy coins</b><span class="mono dim">CoinGecko · 7 days</span></div>
+    <div class="pc-head mono"><span>Coin</span><span>Price</span><span>24h</span><span>7d</span><span>Market cap</span><span>Perp</span><span>7 days</span></div>
+    <div class="pc-list" id="pcList"><div class="empty">Reading CoinGecko…</div></div>
+  </div>
+</section>
+
+<!-- 10 CHECK -->
+<section class="st" id="check" data-st="Check">
+  <header class="sign rv"><span class="no">10</span><span class="nm">Check</span><i></i><span class="state mono">Read from Solana</span></header>
+  <h2 class="split">Are your wallets <em>linked?</em></h2>
+  <p class="sub rv">Paste two Solana wallets. ZERPS reads both the way a tracker would: who funded them, up to three hops back, and who they moved SOL with. If a direct transfer, a shared funder or shared counterparties connect them, it says so.</p>
+  <div class="card tool rv">
+    <form id="linkForm"><div class="grid2 tight"><input class="in" id="linkA" placeholder="First Solana wallet" autocomplete="off" spellcheck="false"><input class="in" id="linkB" placeholder="Second Solana wallet" autocomplete="off" spellcheck="false"></div><div class="row"><button class="btn hot" type="submit">Check the link</button></div></form>
+    <div class="out" id="linkOut"></div>
+    <p class="msg" id="linkMsg"></p>
+  </div>
+</section>
+
+<!-- 11 HOW IT WORKS: a pinned horizontal track -->
+<section class="hz" id="hood" data-st="How it works">
+  <div class="hz-pin">
+    <div class="hz-head">
+      <header class="sign rv"><span class="no">11</span><span class="nm">Under the hood</span><i></i><span class="state mono">Check it yourself</span></header>
+      <h2 class="split">Real tech, <em>nothing to trust.</em></h2>
+    </div>
+    <div class="hz-track" id="hzTrack">
+      <article class="hz-card"><span class="hz-n">01</span><span class="tag">Keys</span><h3>Made in your browser</h3><p>Hyperliquid and EVM accounts are secp256k1 keys; Solana wallets are ed25519 keys from tweetnacl. They are made in this page, kept in this browser and saved to a key file you download. No server ever receives one.</p><code>secp256k1 → keccak-256 → 0x… (EIP-55)</code></article>
+      <article class="hz-card"><span class="hz-n">02</span><span class="tag">Orders</span><h3>Signed like the SDK</h3><p>An order is packed with msgpack, hashed with keccak and signed as an EIP-712 "agent" message, exactly as Hyperliquid's Python SDK does it, and tested against the SDK's own vectors. Transfers use Hyperliquid's user-signed EIP-712 types.</p><code>msgpack(action) ‖ nonce ‖ 0x00 → keccak → Agent{source, connectionId}</code></article>
+      <article class="hz-card"><span class="hz-n">03</span><span class="tag">Triggers</span><h3>Take profit and stop loss</h3><p>A market or limit entry can carry its own take-profit and stop-loss orders in one signed action, grouped the way Hyperliquid groups them, so they cancel together when the position closes.</p><code>orders: [entry, tp, sl] · grouping: normalTpsl</code></article>
+      <article class="hz-card"><span class="hz-n">04</span><span class="tag">Routes</span><h3>NEAR Intents</h3><p>Every shield-in and shield-out is a NEAR Intents swap: a quote, a one-time deposit address, and a solver that fills it from its own funds. A swap that cannot be filled before its deadline goes back to the refund address in the quote.</p><code>POST /v0/quote → depositAddress → solver → status</code></article>
+      <article class="hz-card"><span class="hz-n">05</span><span class="tag">Spot</span><h3>Jupiter and KyberSwap</h3><p>On Solana, Jupiter builds the swap and the wallet signs it here, after a check of the coin's mint and freeze authority. On Base, BNB Chain and Ethereum, KyberSwap builds the route and ZERPS signs a plain EIP-155 transaction, tested byte for byte against the EIP-155 reference.</p><code>route → sign here → broadcast through the relay</code></article>
+      <article class="hz-card"><span class="hz-n">06</span><span class="tag">Addresses</span><h3>Decoded like a wallet</h3><p>Zcash unified addresses are unpacked with bech32m and F4Jumble over BLAKE2b, and every receiver is checked; Monero addresses with their own base58 and a Keccak-256 checksum. The decoder passes Zcash's 60 official test vectors.</p><code>bech32m → F4Jumble⁻¹ → receivers → checksum ✓</code></article>
+      <article class="hz-card"><span class="hz-n">07</span><span class="tag">Relay</span><h3>Your browser talks to one site</h3><p>The page's Content-Security-Policy allows connections to this site only. Market data, quotes and signed transactions all pass through its relay, so exchanges and RPC providers see the relay, not you. The relay keeps nothing.</p><code>connect-src 'self'</code></article>
+      <article class="hz-card"><span class="hz-n">08</span><span class="tag">Cost</span><h3>No fee from ZERPS</h3><p>You pay the fee inside each NEAR Intents quote, Hyperliquid's own trading fees and funding, swap price impact and network fees. ZERPS adds nothing on top of any of them.</p><code>ZERPS fee: 0</code></article>
+    </div>
+    <div class="hz-bar"><i id="hzBar"></i></div>
+  </div>
+</section>
+
+<!-- 12 LIMITS -->
+<section class="st" id="limits" data-st="Limits">
+  <header class="sign rv"><span class="no">12</span><span class="nm">What it can't hide</span><i></i></header>
+  <h2 class="split">Privacy breaks at the edges, <em>so here they are.</em></h2>
+  <div class="lims">
+    <div class="lim rv"><b>Trades are public</b><span>Your fresh account's positions are as public as anyone's on Hyperliquid. What is missing is the link to you.</span></div>
+    <div class="lim rv" style="--d:60ms"><b>Timing</b><span>Shield in 2 ZEC and open a 2-ZEC-sized trade a minute later, and the two line up. Wait, and split amounts.</span></div>
+    <div class="lim rv" style="--d:120ms"><b>Amounts</b><span>Round or unusual numbers repeat across a route. Send amounts that don't match what comes out.</span></div>
+    <div class="lim rv" style="--d:180ms"><b>Transparent ZEC</b><span>t1 addresses are public like Bitcoin. Only shielded ZEC hides sender, receiver and amount.</span></div>
+    <div class="lim rv" style="--d:240ms"><b>Monero routes</b><span>NEAR Intents does not route XMR, so ZERPS funds from Zcash only. XMR is tradable as a perp and as wrapped XMR on Solana.</span></div>
+    <div class="lim rv" style="--d:300ms"><b>Your browser</b><span>Keys live in this browser. Anyone with this device can use them. Lose the browser data and the key file, and the account is gone.</span></div>
+  </div>
+</section>
+
+<!-- 13 TOKEN -->
+<section class="st" id="token" data-st="$ZERPS">
+  <header class="sign rv"><span class="no">13</span><span class="nm">$ZERPS</span><i></i></header>
+  <h2 class="split">The one thing here <em>that's public on purpose.</em></h2>
+  <div class="ca rv" id="caBox"><div><b>Contract address</b><span>Posted here and in the pinned post at the same moment. Anyone posting one before that is not ZERPS.</span></div><span class="mono soon">not live</span></div>
+</section>
+
+<!-- 14 FAQ -->
+<section class="st" id="faq" data-st="FAQ">
+  <header class="sign rv"><span class="no">14</span><span class="nm">Before you trade</span><i></i></header>
+  <h2 class="split">The obvious <em>questions.</em></h2>
+  <div class="faq">
+    <details class="rv"><summary>Is ZERPS an exchange or a mixer?</summary><p>Neither. It never holds funds or pools anyone's money. It makes accounts in your browser, gets you quotes from NEAR Intents, and relays transactions your keys signed. Trades happen on Hyperliquid, Jupiter and KyberSwap.</p></details>
+    <details class="rv"><summary>Does ZERPS hold my keys or my money?</summary><p>No. Keys are created and kept in your browser and in the key files you download. Your USDC sits in your own Hyperliquid account. Lose the browser data and the key file, and nobody can recover the account, ZERPS included.</p></details>
+    <details class="rv"><summary>Why fund from Zcash?</summary><p>Because the shielded pool encrypts sender, receiver and amount. Money that comes out of it to a fresh account carries no public history back to your main wallet.</p></details>
+    <details class="rv"><summary>Can I fund with Monero?</summary><p>Not yet. NEAR Intents, which every route here uses, does not support XMR. You can trade the XMR perp, and wrapped XMR on Solana.</p></details>
+    <details class="rv"><summary>What does it cost?</summary><p>The fee inside each NEAR Intents quote, Hyperliquid's trading fees and funding, swap price impact and network fees. ZERPS adds no fee.</p></details>
+    <details class="rv"><summary>What if a route fails?</summary><p>NEAR Intents refunds a swap it cannot fill after the quote's deadline, to the refund address in the quote: your Zcash address when you shield in, your account when you shield out.</p></details>
+    <details class="rv"><summary>Can ZEC come back to a shielded address?</summary><p>Yes. NEAR Intents quotes accept unified (u1) addresses, so refunds and shield-outs can land straight in your Orchard balance. Paste yours into the Address X-ray first to see exactly which receivers it holds.</p></details>
+    <details class="rv"><summary>What are the minimums?</summary><p>Hyperliquid's smallest order is $10 of position, so $3.34 of margin at 3x. Each NEAR Intents quote tells you if an amount is too small for its route. A Solana wallet has to keep at least 0.0009 SOL or be emptied completely, which is why Max sends everything except the network fee.</p></details>
+    <details class="rv"><summary>Why does shielding in take minutes?</summary><p>A route out of Zcash waits for your deposit to confirm on Zcash before a solver fills it, so it takes minutes rather than seconds. Every quote shows its own time estimate, and this page keeps checking the route, even if you close it and come back.</p></details>
+    <details class="rv"><summary>What can the site's server see?</summary><p>The requests you send through it, the transactions you broadcast and your IP address. It stores none of them. The hosting provider keeps standard request logs.</p></details>
+    <details class="rv"><summary>Is ZERPS affiliated with Hyperliquid, Zcash, Monero or NEAR?</summary><p>No. ZERPS is independent and is not affiliated with Hyperliquid, Zcash, Monero, NEAR, Jupiter, KyberSwap or any coin shown here. Nothing here is financial advice, and leverage can lose more than you expect.</p></details>
+  </div>
+</section>
+
+<section class="end" id="end">
+  <canvas id="map2" aria-hidden="true"></canvas>
+  <h2 class="split">Shield in. Trade. <em>Shield out.</em></h2>
+  <div class="ctas rv"><a class="btn big hot" href="#fund"><span class="dot"></span>Make a fresh account</a><a class="btn big ghost" href="#trade">Open the terminal</a></div>
+</section>
+</main>
+<script src="/assets/js/vendor/nacl-fast.min.js"></script>
+<script type="module" src="/assets/js/app.js?v=1"></script>
+</body>
+</html>
