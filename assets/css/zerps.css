@@ -685,3 +685,25 @@ label.btn{cursor:pointer}
 .job small{grid-column:1/-1;color:var(--dim);font-size:11px}
 .job .st{font-weight:700;font-size:11px;letter-spacing:.04em}
 .job .st.SUCCESS{color:var(--up)}.job .st.REFUNDED,.job .st.FAILED{color:var(--dn)}.job .st.PENDING_DEPOSIT,.job .st.KNOWN_DEPOSIT_TX,.job .st.PROCESSING{color:var(--gold)}
+
+/* ===== round 3: motion everywhere ===== */
+.sroute{position:absolute;top:120px;right:-84px;width:56px;height:calc(100% - 160px);z-index:-1;overflow:visible;pointer-events:none}
+.st.wide .sroute{display:none}
+.sroute path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.sroute .b{stroke:rgba(255,232,206,.06);stroke-width:2}
+.sroute .f{stroke:#FF6B00;stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(255,107,0,.55));transition:stroke-dashoffset .15s linear}
+.sign .no::before{content:'';position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(255,107,0,.45);animation:spin 14s linear infinite}
+.btn.hot{overflow:hidden;isolation:isolate}
+.btn.hot::before{content:'';position:absolute;top:-10%;bottom:-10%;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite;pointer-events:none;z-index:-1}
+.btn.hot:hover::before{animation-duration:1.6s}
+@keyframes shine{0%,72%{left:-70%}100%{left:140%}}
+.hero .btn.hot{box-shadow:0 0 0 0 rgba(255,107,0,.5);animation:ctaping 2.8s var(--ease) 2s infinite}
+@keyframes ctaping{0%{box-shadow:0 0 0 0 rgba(255,107,0,.45)}70%,100%{box-shadow:0 0 0 16px rgba(255,107,0,0)}}
+.card.rv{transform:perspective(1000px) rotateX(9deg) translateY(30px);transform-origin:50% 0}
+.card.rv.vis{transform:none}
+.faq details[open] p{animation:faqin .45s var(--ease)}
+@keyframes faqin{from{opacity:0;transform:translateY(-8px)}}
+#map{transition:transform .9s var(--ease)}
+#faq{padding-bottom:150px}
+@media (max-width:1359px){.sroute{display:none}}
+@media (prefers-reduced-motion:reduce){.sroute,.btn.hot::before{display:none}.sign .no::before,.hero .btn.hot{animation:none}}
