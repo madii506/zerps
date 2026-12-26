@@ -1,5 +1,5 @@
 // ZERPS shared helpers: DOM, numbers, the site's one API, storage, events.
-export const CONFIG = { ca: 'EYGE7E6c1wrYLUWo68G5fNdgZwAWbvxy8f7sNiojpump', x: '' };
+export const CONFIG = { ca: '', x: '' };
 
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
